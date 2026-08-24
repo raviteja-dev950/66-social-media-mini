@@ -1,0 +1,5 @@
+package com.raviteja.socialmedia.controller;
+import com.raviteja.socialmedia.model.Comment; import com.raviteja.socialmedia.repository.CommentRepository;
+import org.springframework.beans.factory.annotation.Autowired; import org.springframework.web.bind.annotation.*; import java.util.List;
+@RestController @RequestMapping("/api") @CrossOrigin(origins="http://localhost:5173")
+public class CommentController { @Autowired CommentRepository commentRepository; @GetMapping("/posts/{postId}/comments") public List<Comment> getComments(@PathVariable Long postId){ return commentRepository.findByPostIdOrderByCreatedAtAsc(postId); } @PostMapping("/posts/{postId}/comments") public Comment addComment(@PathVariable Long postId, @RequestBody Comment c){ c.setPostId(postId); return commentRepository.save(c); } }

@@ -1,0 +1,5 @@
+package com.raviteja.socialmedia.controller;
+import com.raviteja.socialmedia.model.Like; import com.raviteja.socialmedia.repository.LikeRepository; import com.raviteja.socialmedia.repository.PostRepository;
+import org.springframework.beans.factory.annotation.Autowired; import org.springframework.web.bind.annotation.*; import java.util.Map;
+@RestController @RequestMapping("/api") @CrossOrigin(origins="http://localhost:5173")
+public class LikeController { @Autowired LikeRepository likeRepository; @Autowired PostRepository postRepository; @PostMapping("/posts/{postId}/like") public Map<String,Object> toggleLike(@PathVariable Long postId, @RequestBody Map<String,Long> body){ Long userId=body.get("userId"); var opt=likeRepository.findByPostIdAndUserId(postId,userId); if(opt.isPresent()){ likeRepository.delete(opt.get()); } else { Like like=new Like(); like.setPostId(postId); like.setUserId(userId); likeRepository.save(like); } long count=likeRepository.countByPostId(postId); postRepository.findById(postId).ifPresent(p->{p.setLikeCount((int)count); postRepository.save(p);}); return Map.of("likeCount",count,"liked",opt.isEmpty()); } }

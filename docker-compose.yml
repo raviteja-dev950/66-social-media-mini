@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+backend:
+build: ./66-social-media-backend
+ports:
+- "9596:9596"
+frontend:
+build: ./66-social-media-frontend
+ports:
+- "5173:5173"
+depends_on:
+- backend

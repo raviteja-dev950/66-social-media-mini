@@ -1,0 +1,5 @@
+package com.raviteja.socialmedia.controller;
+import com.raviteja.socialmedia.model.Follow; import com.raviteja.socialmedia.repository.FollowRepository;
+import org.springframework.beans.factory.annotation.Autowired; import org.springframework.web.bind.annotation.*; import java.util.Map;
+@RestController @RequestMapping("/api") @CrossOrigin(origins="http://localhost:5173")
+public class FollowController { @Autowired FollowRepository followRepository; @PostMapping("/follow") public Map<String,Object> toggleFollow(@RequestBody Follow req){ var opt=followRepository.findByFollowerIdAndFollowingId(req.getFollowerId(), req.getFollowingId()); if(opt.isPresent()){ followRepository.delete(opt.get()); return Map.of("following",false); } followRepository.save(req); return Map.of("following",true); } @GetMapping("/users/{userId}/follow-count") public Map<String,Long> counts(@PathVariable Long userId){ return Map.of("followers",followRepository.countByFollowingId(userId),"following",followRepository.countByFollowerId(userId)); } }
